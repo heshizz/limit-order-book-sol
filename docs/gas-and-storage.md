@@ -32,3 +32,7 @@ Cancel refunds the full escrow. The contract keeps no fee and no dust, so
 the token balance should return to the pre-place value after every cancel.
 If a token takes a transfer fee the invariant breaks; deploy only with
 plain ERC-20 tokens.
+
+A reverting transfer undoes the whole cancel, so the order stays active and
+a retried cancel is safe. That ordering matters for tokens that revert on
+insufficient balance instead of returning false.
